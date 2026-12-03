@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import HeroBanner from '../../components/HeroBanner'
 
 import {
   jogoApi,
@@ -45,7 +47,6 @@ function Catalogo() {
   const [carregandoJogos, setCarregandoJogos] = useState(true)
   const [erroJogos, setErroJogos] = useState('')
   const [tentativasJogos, setTentativasJogos] = useState(0)
-
 
   // Carrega plataformas e gêneros
   useEffect(() => {
@@ -149,7 +150,7 @@ function Catalogo() {
     const textoBusca = String(dadosFormulario.get('busca') ?? '')
 
     alterarFiltro('busca', textoBusca.trim())
-}
+  }
 
   function mudarPagina(novaPagina) {
     const parametros = new URLSearchParams(searchParams)
@@ -168,6 +169,8 @@ function Catalogo() {
 
   return (
     <div>
+      <HeroBanner />
+
       <h1
         id="jogos"
         tabIndex={-1}
@@ -182,17 +185,15 @@ function Catalogo() {
             Buscar jogo
           </label>
 
-          
-        <input
-          id="busca"
-          name="busca"
-          type="search"
-          className="form-control"
-          placeholder="Digite o nome do jogo"
-          key={busca}
-          defaultValue={busca}
-        />
-
+          <input
+            id="busca"
+            name="busca"
+            type="search"
+            className="form-control"
+            placeholder="Digite o nome do jogo"
+            key={busca}
+            defaultValue={busca}
+          />
         </div>
 
         <div className="col-md-3">
